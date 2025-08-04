@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palavra Embaralhada - LogiText</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f4f0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background-color: #64dd17;
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .container {
+      max-width: 600px;
+      margin-top: 50px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2e7d32;
+      text-align: center;
+    }
+
+    .embaralhada {
+      font-size: 24px;
+      font-weight: bold;
+      text-align: center;
+      margin: 20px 0;
+      color: #4CAF50;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 20px;
+      border: 2px solid #4CAF50;
+      border-radius: 8px;
+    }
+
+    button {
+      background-color: #4CAF50;
+      color: white;
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #388e3c;
+    }
+
+    #mensagem {
+      text-align: center;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+
+    footer {
+      background-color: #64dd17;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="index.html">LogiText</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="jogos.html">Jogos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <h1>Palavra Embaralhada 🔤</h1>
+    <p class="text-center">Tente acertar qual é a palavra correta a partir das letras embaralhadas!</p>
+
+    <div class="embaralhada" id="palavraEmbaralhada">----</div>
+
+    <input type="text" id="resposta" placeholder="Digite a palavra correta..." />
+    <button onclick="verificarResposta()">Verificar</button>
+
+    <p id="mensagem"></p>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 LogiText. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const palavras = ["computador", "lousa", "estudar", "gramática", "leitura", "português", "educação", "palavra"];
+    let palavraAtual = "";
+    let embaralhada = "";
+
+    function embaralhar(palavra) {
+      return palavra.split('').sort(() => Math.random() - 0.5).join('');
+    }
+
+    function novaRodada() {
+      palavraAtual = palavras[Math.floor(Math.random() * palavras.length)];
+      embaralhada = embaralhar(palavraAtual);
+      document.getElementById("palavraEmbaralhada").textContent = embaralhada;
+      document.getElementById("resposta").value = "";
+      document.getElementById("mensagem").textContent = "";
+    }
+
+    function verificarResposta() {
+      const resposta = document.getElementById("resposta").value.trim().toLowerCase();
+      const mensagem = document.getElementById("mensagem");
+
+      if (resposta === palavraAtual.toLowerCase()) {
+        mensagem.textContent = "Acertou! 🎉";
+        mensagem.style.color = "#2e7d32";
+        salvarPontuacao(100);
+        setTimeout(novaRodada, 2000);
+      } else {
+        mensagem.textContent = "Tente novamente!";
+        mensagem.style.color = "red";
+      }
+    }
+
+    function salvarPontuacao(pontos) {
+      const nome = localStorage.getItem("nomeUsuario") || "Visitante";
+      const dados = JSON.parse(localStorage.getItem("pontuacoes") || "[]");
+      dados.push({ nome: nome, jogo: "Palavra Embaralhada", pontuacao: pontos });
+      localStorage.setItem("pontuacoes", JSON.stringify(dados));
+    }
+
+    window.onload = novaRodada;
+  </script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

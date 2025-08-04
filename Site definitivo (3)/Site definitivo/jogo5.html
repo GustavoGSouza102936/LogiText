@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jogo de Sinônimos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f4f0;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    .navbar {
+      background-color: #64dd17;
+    }
+
+    .navbar-brand, .nav-link {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .container {
+      padding: 30px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      gap: 15px;
+      justify-content: center;
+      margin-top: 30px;
+    }
+
+    .card-game {
+      background-color: #4CAF50;
+      color: white;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100px;
+      border-radius: 10px;
+      cursor: pointer;
+      padding: 5px;
+      text-align: center;
+    }
+
+    .revealed {
+      background-color: white;
+      color: #4CAF50;
+      border: 2px solid #4CAF50;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">LogiText</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="jogos.html">Jogos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container text-center">
+    <h1 class="mb-4 text-success">Jogo da Memória - Sinônimos</h1>
+    <div class="grid" id="grid"></div>
+    <p id="mensagem" class="mt-4 fw-bold text-success"></p>
+    <p id="resultado" class="mt-2 fw-bold"></p>
+    <div id="botaoPontuacoes" class="mt-4"></div>
+  </main>
+
+  <footer class="text-center p-3 mt-5" style="background-color: #64dd17;">
+    <p class="text-white m-0">&copy; 2025 LogiText. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("grid");
+      const mensagem = document.getElementById("mensagem");
+      const resultado = document.getElementById("resultado");
+      const nomeUsuario = localStorage.getItem('nomeUsuario') || "Visitante";
+
+      const cardsArray = [
+        { text: 'Feliz', match: 'Contente' },
+        { text: 'Contente', match: 'Feliz' },
+        { text: 'Rápido', match: 'Veloz' },
+        { text: 'Veloz', match: 'Rápido' },
+        { text: 'Inteligente', match: 'Esperto' },
+        { text: 'Esperto', match: 'Inteligente' },
+        { text: 'Grande', match: 'Enorme' },
+        { text: 'Enorme', match: 'Grande' },
+        { text: 'Tranquilo', match: 'Calmo' },
+        { text: 'Calmo', match: 'Tranquilo' }
+      ];
+
+      const cards = [...cardsArray].sort(() => 0.5 - Math.random());
+      let firstCard = null;
+      let secondCard = null;
+      let lockBoard = false;
+      let matches = 0;
+
+      cards.forEach(({ text }) => {
+        const card = document.createElement("div");
+        card.classList.add("card-game");
+        card.dataset.value = text;
+        card.innerText = '?';
+        grid.appendChild(card);
+
+        card.addEventListener("click", () => {
+          if (lockBoard || card === firstCard || card.classList.contains("revealed")) return;
+
+          card.classList.add("revealed");
+          card.innerText = card.dataset.value;
+
+          if (!firstCard) {
+            firstCard = card;
+          } else {
+            secondCard = card;
+            lockBoard = true;
+
+            const firstMatch = cardsArray.find(c => c.text === firstCard.dataset.value);
+            if (firstMatch && firstMatch.match === secondCard.dataset.value) {
+              firstCard = null;
+              secondCard = null;
+              lockBoard = false;
+              matches++;
+
+              if (matches === cardsArray.length / 2) {
+                mensagem.innerText = "Parabéns! Você completou o jogo! 🎉";
+                localStorage.setItem("pontuacao_jogo5", 100);
+                resultado.innerText = `Parabéns, ${nomeUsuario}! Sua pontuação foi: 100`;
+                document.getElementById("botaoPontuacoes").innerHTML = `
+                  <a href="pontuacoes.html" class="btn btn-success mt-3">Ver Minhas Pontuações</a>
+                `;
+              }
+            } else {
+              setTimeout(() => {
+                firstCard.classList.remove("revealed");
+                secondCard.classList.remove("revealed");
+                firstCard.innerText = '?';
+                secondCard.innerText = '?';
+                firstCard = null;
+                secondCard = null;
+                lockBoard = false;
+              }, 1000);
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jogos - LogiText</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f0f4f0;
+      font-family: 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .navbar {
+      background-color: #64dd17;
+    }
+
+    .navbar-brand,
+    .nav-link {
+      color: white !important;
+      font-weight: 600;
+    }
+
+    .typing {
+      text-align: center;
+      margin-top: 40px;
+      color: #2e7d32;
+      font-size: 28px;
+      font-weight: bold;
+      min-height: 40px;
+      white-space: nowrap;
+      overflow: hidden;
+      border-right: 2px solid #2e7d32;
+      animation: blink 0.7s infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { border-color: transparent; }
+      50% { border-color: #2e7d32; }
+    }
+
+    .grid-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      padding: 40px 20px;
+      position: relative;
+    }
+
+    .card-jogo {
+      background-color: white;
+      border: 2px solid #4CAF50;
+      border-radius: 12px;
+      width: 260px;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    .card-jogo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+    }
+
+    .card-jogo h5 {
+      color: #2e7d32;
+      margin-bottom: 10px;
+    }
+
+    .card-jogo p {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 15px;
+    }
+
+    .card-jogo a {
+      text-decoration: none;
+      background-color: #4CAF50;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 6px;
+      display: inline-block;
+      transition: background-color 0.3s;
+    }
+
+    .card-jogo a:hover {
+      background-color: #388e3c;
+    }
+
+    footer {
+      background-color: #64dd17;
+      color: white;
+      text-align: center;
+      padding: 20px 0;
+      margin-top: 30px;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 0.8; }
+      50% { transform: translateY(-20px); }
+      100% { transform: translateY(0); opacity: 0.8; }
+    }
+
+    .emoji {
+      position: absolute;
+      font-size: 1.5rem;
+      animation: float 3s infinite ease-in-out;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .emoji1 { top: 20px; left: 5%; animation-delay: 0s; }
+    .emoji2 { top: 50px; left: 85%; animation-delay: 1s; }
+    .emoji3 { top: 200px; left: 40%; animation-delay: 2s; }
+    .emoji4 { top: 350px; left: 75%; animation-delay: 1.5s; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">LogiText</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+          <li class="nav-item"><a class="nav-link" href="sobre.html">Sobre</a></li>
+          <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
+          <li class="nav-item"><a class="nav-link active" href="jogos.html">Jogos</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <h1 class="typing" id="typing-text"></h1>
+
+  <div class="grid-cards">
+    <span class="emoji emoji1">🧠</span>
+    <span class="emoji emoji2">📘</span>
+    <span class="emoji emoji3">✏️</span>
+    <span class="emoji emoji4">🧩</span>
+
+    <!-- Jogos de Matemática -->
+    <div class="card-jogo">
+      <h5>Memória de Multiplicação</h5>
+      <p>Encontre os pares corretos das contas de multiplicar.</p>
+      <a href="jogo1.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Forca Matemática</h5>
+      <p>Descubra os números escondidos resolvendo as operações.</p>
+      <a href="jogo2.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Memória de Expressões</h5>
+      <p>Resolva e combine expressões numéricas corretamente.</p>
+      <a href="jogo3.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Quiz de Cálculo Rápido</h5>
+      <p>Teste sua agilidade com contas simples e desafiadoras!</p>
+      <a href="jogo4.html">Jogar</a>
+    </div>
+
+    <!-- Jogos de Português -->
+    <div class="card-jogo">
+      <h5>Memória de Sinônimos</h5>
+      <p>Combine palavras com significados parecidos.</p>
+      <a href="jogo5.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Memória de Antônimos</h5>
+      <p>Descubra os pares de palavras com sentidos opostos.</p>
+      <a href="jogo6.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Adivinhe a Palavra</h5>
+      <p>Use as dicas e tente descobrir a palavra correta!</p>
+      <a href="jogo7.html">Jogar</a>
+    </div>
+
+    <div class="card-jogo">
+      <h5>Palavra Embaralhada</h5>
+      <p>Desembaralhe as letras e descubra a palavra correta!</p>
+      <a href="jogo8.html">Jogar</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 LogiText. Todos os direitos reservados.</p>
+  </footer>
+
+  <script>
+    const texto = "Escolha um jogo para começar 🎯";
+    const elemento = document.getElementById("typing-text");
+    let i = 0;
+
+    function digitar() {
+      if (i < texto.length) {
+        elemento.innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(digitar, 60);
+      }
+    }
+
+    window.onload = digitar;
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
